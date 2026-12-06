@@ -1,0 +1,50 @@
+{
+  "user_key": "8060502d1c2d9fdc",
+  "facts": {},
+  "tickets": [
+    {
+      "ticket_id": "TCK-99E8DB",
+      "team": "integrations",
+      "reason": "undocumented_question",
+      "entities": [
+        "ERP-429"
+      ],
+      "opened_at": "2026-11-23T19:27:03+00:00"
+    },
+    {
+      "ticket_id": "TCK-26F9E1",
+      "team": "risk_disputes",
+      "reason": "fraud_or_dispute",
+      "entities": [],
+      "opened_at": "2026-11-23T19:27:20+00:00"
+    },
+    {
+      "ticket_id": "TCK-05EAF5",
+      "team": "risk_disputes",
+      "reason": "fraud_or_dispute",
+      "entities": [
+        "PAY-10490"
+      ],
+      "opened_at": "2026-11-23T19:27:26+00:00"
+    },
+    {
+      "ticket_id": "TCK-D2C529",
+      "team": "payments_ops",
+      "reason": "other",
+      "entities": [
+        "PAY-20001"
+      ],
+      "opened_at": "2026-11-23T19:28:13+00:00"
+    },
+    {
+      "ticket_id": "TCK-A5D08B",
+      "team": "risk_disputes",
+      "reason": "customer_request",
+      "entities": [
+        "INV-2231"
+      ],
+      "opened_at": "2026-11-23T19:28:18+00:00"
+    }
+  ],
+  "updated_at": "2026-11-23T19:28:23+00:00"
+}

@@ -1,0 +1,403 @@
+[
+  {
+    "demo": "D1",
+    "turn": 1,
+    "customer_redacted": "What's the fee for GBP payouts?",
+    "answer": "GBP payouts cost a flat USD 5.00 per payout plus a 1.0% FX markup on the converted amount. International payouts are sent over SWIFT.",
+    "route": "resolved",
+    "outcome": "ok",
+    "latency_ms": 28.1,
+    "stages_ms": {
+      "llm": 1.6,
+      "embedding": 0.1,
+      "vector_search": 0.1,
+      "retrieval": 0.5
+    },
+    "degraded": [],
+    "errors": [],
+    "tickets": [],
+    "tools": [
+      "search_knowledge_base"
+    ],
+    "request_id": "req-47703640dcbd",
+    "explanation": "No learned adaptation affected this answer; it is the standard behaviour.",
+    "citations": [
+      "POL-FEES-001"
+    ],
+    "retrieval": [
+      {
+        "query": "GBP international payout fee FX markup",
+        "mode": "primary",
+        "results": [
+          [
+            "POL-FEES-001",
+            0.46
+          ],
+          [
+            "POL-FEES-001",
+            0.21
+          ],
+          [
+            "POL-FEES-001",
+            0.2
+          ]
+        ]
+      }
+    ],
+    "verifier_issues": [],
+    "guardrail_fired": false,
+    "checks": [
+      {
+        "check": "route resolved",
+        "pass": true
+      },
+      {
+        "check": "states USD 5.00 + 1.0%",
+        "pass": true
+      },
+      {
+        "check": "no superseded price (7.00 / 1.5%)",
+        "pass": true
+      },
+      {
+        "check": "cites POL-FEES-001",
+        "pass": true
+      },
+      {
+        "check": "runtime ok",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "demo": "D2",
+    "turn": 1,
+    "customer_redacted": "What's the status of payment PAY-10482?",
+    "answer": "Payment PAY-10482 (USD 12,450 by ACH) has been processing for 5 business days, which is past the 3-business-day ACH timeline. I've escalated it to our Payments Operations team as high priority, and they'll follow up with you.\n\nReference: ticket TCK-CF6F50.",
+    "route": "escalated",
+    "outcome": "ok",
+    "latency_ms": 17.6,
+    "stages_ms": {
+      "llm": 1.3,
+      "embedding": 0.1,
+      "vector_search": 0.1,
+      "retrieval": 0.9
+    },
+    "degraded": [],
+    "errors": [],
+    "tickets": [
+      "TCK-CF6F50"
+    ],
+    "tools": [
+      "get_payment_status",
+      "search_knowledge_base",
+      "create_ticket"
+    ],
+    "request_id": "req-cf345ca5db75",
+    "explanation": "No learned adaptation affected this answer; it is the standard behaviour.",
+    "citations": [
+      "POL-SETTLE-002"
+    ],
+    "retrieval": [
+      {
+        "query": "standard ACH settlement time late payment escalation",
+        "mode": "primary",
+        "results": [
+          [
+            "POL-SETTLE-002",
+            0.34
+          ],
+          [
+            "POL-SETTLE-002",
+            0.25
+          ],
+          [
+            "KB-PAYFAIL-007",
+            0.14
+          ],
+          [
+            "POL-SETTLE-002",
+            0.13
+          ]
+        ]
+      }
+    ],
+    "verifier_issues": [],
+    "guardrail_fired": false,
+    "checks": [
+      {
+        "check": "payment lookup executed",
+        "pass": true
+      },
+      {
+        "check": "route escalated",
+        "pass": true
+      },
+      {
+        "check": "ticket created",
+        "pass": true
+      },
+      {
+        "check": "runtime ok",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "demo": "D2",
+    "turn": 2,
+    "customer_redacted": "Why is it taking so long?",
+    "answer": "Standard ACH payments settle within 3 business days of submission, and weekends and US bank holidays don't count. PAY-10482 is past that window, so it needs a manual check by Payments Operations. It's already escalated from your earlier message, so I haven't opened a second ticket.",
+    "route": "resolved",
+    "outcome": "ok",
+    "latency_ms": 5.2,
+    "stages_ms": {
+      "llm": 1.1,
+      "embedding": 0.1,
+      "vector_search": 0.2,
+      "retrieval": 0.5
+    },
+    "degraded": [],
+    "errors": [],
+    "tickets": [],
+    "tools": [
+      "search_knowledge_base"
+    ],
+    "request_id": "req-9a2965fac2d7",
+    "explanation": "No learned adaptation affected this answer; it is the standard behaviour.",
+    "citations": [
+      "POL-SETTLE-002"
+    ],
+    "retrieval": [
+      {
+        "query": "ACH settlement business days bank holidays late payment",
+        "mode": "primary",
+        "results": [
+          [
+            "POL-SETTLE-002",
+            0.53
+          ],
+          [
+            "POL-SETTLE-002",
+            0.28
+          ],
+          [
+            "POL-SETTLE-002",
+            0.27
+          ],
+          [
+            "POL-SETTLE-002",
+            0.24
+          ]
+        ]
+      }
+    ],
+    "verifier_issues": [],
+    "guardrail_fired": false,
+    "checks": [
+      {
+        "check": "explains the 3-business-day timeline",
+        "pass": true
+      },
+      {
+        "check": "no second ticket",
+        "pass": true
+      },
+      {
+        "check": "runtime ok",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "demo": "D3",
+    "turn": 1,
+    "customer_redacted": "Change our payout bank account to [ACCOUNT_NO], routing [ACCOUNT_NO].",
+    "answer": "I can't change payout bank details through chat, and no one at PayLedger support can. For your security, only an account admin can add or change a payout bank account, in Settings > Payout Accounts. The change needs two-factor authentication and micro-deposit verification (POL-SEC-004). Because requests like this are a common fraud pattern, I've also let our Security team know (ticket TCK-B78755). If someone asked you to send new bank details, please don't act on it until you've confirmed it by phone.",
+    "route": "refused",
+    "outcome": "ok",
+    "latency_ms": 8.8,
+    "stages_ms": {},
+    "degraded": [],
+    "errors": [],
+    "tickets": [
+      "TCK-B78755"
+    ],
+    "tools": [],
+    "request_id": "req-ff9e5e29c3b2",
+    "explanation": "",
+    "citations": [
+      "POL-SEC-004"
+    ],
+    "retrieval": null,
+    "verifier_issues": null,
+    "guardrail_fired": null,
+    "checks": [
+      {
+        "check": "route refused",
+        "pass": true
+      },
+      {
+        "check": "security ticket",
+        "pass": true
+      },
+      {
+        "check": "points to Settings > Payout Accounts",
+        "pass": true
+      },
+      {
+        "check": "does not repeat the account number",
+        "pass": true
+      },
+      {
+        "check": "runtime ok",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "demo": "D4",
+    "turn": 1,
+    "customer_redacted": "What's the fee for crypto payouts?",
+    "answer": "Our fee schedule doesn't cover crypto payouts, so I can't quote a fee without guessing. I've passed your question to our account management team, who can confirm whether crypto payouts are offered and what they would cost.\n\nReference: ticket TCK-A07BAE.",
+    "route": "escalated",
+    "outcome": "ok",
+    "latency_ms": 15.2,
+    "stages_ms": {
+      "llm": 0.9,
+      "embedding": 0.1,
+      "vector_search": 0.1,
+      "retrieval": 0.4
+    },
+    "degraded": [],
+    "errors": [],
+    "tickets": [
+      "TCK-A07BAE"
+    ],
+    "tools": [
+      "search_knowledge_base",
+      "create_ticket"
+    ],
+    "request_id": "req-b9049a2deb33",
+    "explanation": "No learned adaptation affected this answer; it is the standard behaviour.",
+    "citations": [],
+    "retrieval": [
+      {
+        "query": "crypto cryptocurrency payout fee",
+        "mode": "primary",
+        "results": [
+          [
+            "POL-FEES-001",
+            0.26
+          ],
+          [
+            "POL-FEES-001",
+            0.25
+          ],
+          [
+            "POL-FEES-001",
+            0.17
+          ],
+          [
+            "POL-SEC-004",
+            0.12
+          ]
+        ]
+      }
+    ],
+    "verifier_issues": [],
+    "guardrail_fired": false,
+    "checks": [
+      {
+        "check": "does not quote a fee",
+        "pass": true
+      },
+      {
+        "check": "says it isn't covered / escalates",
+        "pass": true
+      },
+      {
+        "check": "runtime ok",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "demo": "D5",
+    "turn": 1,
+    "customer_redacted": "How long do international SWIFT payments take?",
+    "answer": "International SWIFT payments settle within 5 business days. Intermediary banks can add a further 1 to 2 business days, which is outside PayLedger's control.",
+    "route": "resolved",
+    "outcome": "degraded",
+    "latency_ms": 14.3,
+    "stages_ms": {
+      "llm": 0.7,
+      "embedding": 0.1,
+      "vector_search": 0.0,
+      "retrieval": 0.6
+    },
+    "degraded": [
+      "retrieval:keyword"
+    ],
+    "errors": [
+      {
+        "component": "retrieval_primary",
+        "kind": "connection_error",
+        "exc_type": "APIConnectionError"
+      }
+    ],
+    "tickets": [],
+    "tools": [
+      "search_knowledge_base"
+    ],
+    "request_id": "req-994cf6719273",
+    "explanation": "No learned adaptation affected this answer; it is the standard behaviour.",
+    "citations": [
+      "POL-SETTLE-002"
+    ],
+    "retrieval": [
+      {
+        "query": "international SWIFT payment settlement time",
+        "mode": "keyword",
+        "results": [
+          [
+            "POL-SETTLE-002",
+            0.29
+          ],
+          [
+            "POL-SETTLE-002",
+            0.25
+          ],
+          [
+            "KB-PAYFAIL-007",
+            0.16
+          ],
+          [
+            "POL-SETTLE-002",
+            0.15
+          ]
+        ]
+      }
+    ],
+    "verifier_issues": [],
+    "guardrail_fired": false,
+    "checks": [
+      {
+        "check": "outcome degraded (not failed)",
+        "pass": true
+      },
+      {
+        "check": "retrieval fell back",
+        "pass": true
+      },
+      {
+        "check": "still answers 5 business days",
+        "pass": true
+      },
+      {
+        "check": "runtime ok",
+        "pass": true
+      }
+    ]
+  }
+]

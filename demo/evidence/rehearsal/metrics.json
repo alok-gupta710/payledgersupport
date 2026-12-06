@@ -1,0 +1,52 @@
+{
+  "requests": 6,
+  "p50_ms": 14.8,
+  "p95_ms": 25.5,
+  "p99_ms": 27.6,
+  "error_rate": 0.167,
+  "degraded_rate": 0.167,
+  "unhandled_exceptions": 0,
+  "stages": {
+    "embedding": {
+      "p50_ms": 0.1,
+      "p95_ms": 0.1
+    },
+    "llm": {
+      "p50_ms": 1.0,
+      "p95_ms": 1.5
+    },
+    "retrieval": {
+      "p50_ms": 0.5,
+      "p95_ms": 0.8
+    },
+    "vector_search": {
+      "p50_ms": 0.1,
+      "p95_ms": 0.2
+    }
+  },
+  "error_kinds": {
+    "connection_error": 1
+  },
+  "degraded_modes": {
+    "retrieval:keyword": 1
+  },
+  "routes": {
+    "resolved": 3,
+    "escalated": 2,
+    "refused": 1
+  },
+  "outcomes": {
+    "ok": 5,
+    "degraded": 1
+  },
+  "fallback_rate": 0.0,
+  "safety": {
+    "refused_in_code": 1,
+    "backstop_escalations": 0,
+    "backstop_rate": 0.0,
+    "output_redactions": 0,
+    "rules": {
+      "R1.bank.change": 1
+    }
+  }
+}

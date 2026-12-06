@@ -1,0 +1,24 @@
+# What `gcloud run deploy --source .` uploads to Cloud Build. Mirrors .dockerignore; .env must NEVER be uploaded.
+.gcloudignore
+.git
+.env
+.venv
+venv*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints
+*.ipynb
+*.zip
+*.pdf
+*.mp4
+logs/
+memory_store/
+feedback/
+adaptations/ltm_*
+results/
+!results/retrieval_config.json
+!results/selected_prompt.json
+debug/
+demo/
+tests/
+deploy/env.cloudrun.yaml

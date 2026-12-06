@@ -1,0 +1,6 @@
+{
+  "embedding": "hashing-lexical",
+  "chunking": "section",
+  "threshold": 0.1221,
+  "corpus_fingerprint": "4e189e48"
+}

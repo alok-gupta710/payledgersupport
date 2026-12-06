@@ -1,0 +1,23 @@
+.env
+.venv
+venv*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints
+*.ipynb
+*.zip
+*.pdf
+*.mp4
+# runtime state: lives on the /data volume
+logs/
+memory_store/
+feedback/
+adaptations/ltm_*
+# evaluation and debug artifacts: not needed to serve
+results/
+!results/retrieval_config.json
+!results/selected_prompt.json
+debug/
+demo/
+tests/
+deploy/env.cloudrun.yaml
