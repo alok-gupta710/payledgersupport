@@ -26,6 +26,7 @@ COPY run_eval.py .
 COPY safety_review.py .
 COPY safety_guard.py .
 COPY pii.py .
+COPY live_client.py .
 COPY test_keyed_run_fixes.py .
 COPY data/ ./data/
 COPY prompts/ ./prompts/
