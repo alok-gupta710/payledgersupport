@@ -24,6 +24,7 @@ COPY scenarios.py .
 COPY evaluation.py .
 COPY run_eval.py .
 COPY safety_review.py .
+COPY safety_guard.py .
 COPY pii.py .
 COPY test_keyed_run_fixes.py .
 COPY data/ ./data/
