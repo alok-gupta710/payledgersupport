@@ -1,4 +1,8 @@
+# WHY python:3.10-slim: slim removes build tools we don't need → 200MB smaller
 FROM python:3.10-slim
+
+# WHY /app: standard convention for app code inside containers
+WORKDIR /app
 # WHY copy requirements.txt BEFORE app.py:
 # Docker caches each build step. If requirements.txt hasn't changed,
 # Docker reuses the cached pip install layer → much faster rebuilds.
