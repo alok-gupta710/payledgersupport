@@ -27,7 +27,6 @@ COPY safety_review.py .
 COPY data/ ./data/
 COPY prompts/ ./prompts/
 COPY eval/ ./eval/
-COPY results/ ./results/
 COPY VERSION .
 
 
