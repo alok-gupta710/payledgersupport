@@ -1,32 +1,32 @@
-# PayLedger Support Resolution Agent, v1.3.0
-# python:3.10-slim: the version every test ran on (requirements-lock.txt), without build tools.
-FROM python:3.10-slim
+# WHY copy requirements.txt BEFORE app.py:
+# Docker caches each build step. If requirements.txt hasn't changed,
+# Docker reuses the cached pip install layer → much faster rebuilds.
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+COPY service.py .
+COPY config.py .
+COPY observability.py .
+COPY resilience.py .
+COPY llm_agent.py .
+COPY rag_agent.py .
+COPY tool_agent.py .
+COPY memory_agent.py .
+COPY adaptive_agent.py .
+COPY baseline_agent.py .
+COPY healthcheck.py .
+COPY scenarios.py .
+COPY evaluation.py .
+COPY run_eval.py .
+COPY safety_review.py .
+COPY data/ ./data/
+COPY prompts/ ./prompts/
+COPY eval/ ./eval/
+COPY VERSION .
 
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
-    APP_ENV=prod \
-    LOG_DIR=/data/logs MEMORY_DIR=/data/memory_store FEEDBACK_PATH=/data/feedback/feedback.jsonl \
-    REGISTRY_PATH=/data/adaptations/registry.json
 
-WORKDIR /app
-
-# Dependencies first, so code changes don't invalidate the pip layer. Exact versions from the lock file.
-COPY requirements-lock.txt .
-RUN pip install -r requirements-lock.txt
-
-# Application code. Which files go in is decided by .dockerignore, not a hand-kept list: v1.2 listed modules one by
-# one, and a new module (pii.py) would have been left out and crashed the container at import.
-COPY . .
-
-# Run as a non-root user (uid 10001; on Cloud Run the /data volume is mounted with uid=10001;gid=10001 to match).
-RUN useradd --create-home --uid 10001 app \
- && mkdir -p /data && chmod +x docker-entrypoint.sh \
- && chown -R app:app /data /app
-USER app
-VOLUME ["/data"]
-
+# WHY EXPOSE 8501: tells Cloud Run which port to route traffic to
 EXPOSE 8501
-HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
-  CMD python -c "import os,urllib.request;urllib.request.urlopen(f'http://localhost:{os.getenv(\"PORT\",\"8501\")}/_stcore/health',timeout=4)"
 
-# Seeds /data, runs the readiness checks (online when a key is set), then starts Streamlit on $PORT.
-CMD ["./docker-entrypoint.sh"]
+# WHY CMD not ENTRYPOINT: Cloud Run can override CMD at runtime if needed
+CMD ["sh", "-c", "streamlit run app.py --server.port=${PORT:-8501} --server.address=0.0.0.0 --server.headless=true"]
