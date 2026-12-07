@@ -1,3 +1,4 @@
+FROM python:3.10-slim
 # WHY copy requirements.txt BEFORE app.py:
 # Docker caches each build step. If requirements.txt hasn't changed,
 # Docker reuses the cached pip install layer → much faster rebuilds.
